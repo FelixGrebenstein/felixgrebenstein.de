@@ -1,8 +1,8 @@
 # felixgrebenstein.de
 
-Website for my apps, plain HTML, published with GitHub Pages at https://felixgrebenstein.de/
+Website for my apps and browser extensions, plain HTML, published with GitHub Pages at https://felixgrebenstein.de/
 
-The start page (`index.html`) lists all apps. To add one, copy the `<li>` block and give the app its own folder.
+The start page (`index.html`) lists them all. To add one, copy the `<li>` block, give it its own folder and add its privacy policy to the footer.
 
 ## Full Circle: To-Do & Streaks
 
@@ -10,6 +10,19 @@ The start page (`index.html`) lists all apps. To add one, copy the `<li>` block 
 - Privacy policy in English (`todo-app/privacy/`) and German (`todo-app/datenschutz/`). Change both together, along with the date at the top.
 
 These are the home page and privacy policy on the app's Google sign-in screen, for the import from Google Tasks. Google checks them, so don't move them, and keep the name on the app page the same as on that screen: "Full Circle: To-Do & Streaks". The folder keeps the app's first name, `todo-app`, as on the older site.
+
+## 1Click Text Highlighter & Marker
+
+- Extension page: https://felixgrebenstein.de/highlighter-extension/
+- Privacy policy in English (`highlighter-extension/privacy/`) and German (`highlighter-extension/datenschutz/`). Change both together, along with the date at the top.
+
+The extension's Chrome Web Store listing links to these pages and to the contact page, so don't move them.
+
+Version 2.0.1 asks one-click-marker-chrome.w3spaces.com for its mouse pointer picture, and the policy says so in the summary and under "When data leaves your computer". The next version comes with the picture instead. Once it's in the store, change both places in both languages.
+
+## Contact
+
+https://felixgrebenstein.de/contact/ is the support link in the Chrome Web Store, so don't move it either.
 
 ## The older site
 
