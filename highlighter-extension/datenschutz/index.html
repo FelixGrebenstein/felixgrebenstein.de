@@ -19,7 +19,7 @@
   <h1>Datenschutz&shy;erklärung</h1>
   <p class="date">Für die Chrome-Erweiterung 1Click Text Highlighter &amp; Marker. Stand: 15.&nbsp;Dezember&nbsp;2026.</p>
 
-  <p class="summary">Die Erweiterung markiert Text auf deinem Computer. Sie speichert und sendet den markierten Text nicht, und sie hat kein Benutzerkonto, keine Werbung und keine Analysedienste. Sie speichert nur deine Einstellungen, in Chrome auf deinem Computer. Eines geht aber nach draußen: Wenn du auf einer Website Alt drückst, fragt Version 2.0.1 bei einem Server nach dem Bild für ihren Mauszeiger. Dieser Server sieht deine IP-Adresse und meistens auch, auf welcher Website du bist.</p>
+  <p class="summary">Die Erweiterung markiert Text auf deinem Computer. Sie speichert und sendet den markierten Text nicht, und sie hat kein Benutzerkonto, keine Werbung und keine Analysedienste. Sie speichert nur deine Einstellungen, in Chrome auf deinem Computer. Bis Version 2.0.1 ging eines nach draußen: eine Anfrage an einen anderen Server nach dem Bild für den Mauszeiger (<a href="#leaves">mehr dazu unten</a>).</p>
 
   <h2>Wer verantwortlich ist</h2>
   <address>
@@ -31,7 +31,7 @@
   <h2>Was die Erweiterung auf Websites liest</h2>
   <ul>
     <li><strong>Text.</strong> Wenn du klickst oder Text auswählst, liest die Erweiterung den ausgewählten Text oder den Text unter deiner Maus, um zu finden, was du markieren willst.</li>
-    <li><strong>Tasten.</strong> Sie bemerkt Tastendrücke, um zu wissen, wann du Alt drückst und wann eine andere Taste das wieder aufhebt. Sie zeichnet nicht auf, was du tippst.</li>
+    <li><strong>Tasten.</strong> Sie bemerkt Tastendrücke, um zu wissen, wann du Alt drückst, wann eine andere Taste das wieder aufhebt und, ab Version 2.1.0, wann du den Textmarker mit Esc weglegst. Sie zeichnet nicht auf, was du tippst.</li>
   </ul>
   <p>Das passiert nur in deinem Browser. Die Erweiterung speichert diesen Text und diese Tastendrücke nicht und sendet sie weder an mich noch an andere. Sie führt keine Liste der Websites, die du besuchst. Die Markierungen sind weg, wenn du die Seite neu lädst oder schließt.</p>
 
@@ -53,9 +53,9 @@
     </tbody>
   </table>
 
-  <h2>Wann Daten deinen Computer verlassen</h2>
+  <h2 id="leaves">Wann Daten deinen Computer verlassen</h2>
   <ul>
-    <li><strong>Der Mauszeiger.</strong> Wenn du auf einer Website Alt drückst, lässt Version 2.0.1 der Erweiterung deinen Browser ein Bild für den Mauszeiger von one-click-marker-chrome.w3spaces.com laden. Das passiert auch, während die Erweiterung ausgeschaltet ist. Das Bild gibt es dort nicht mehr, deshalb siehst du stattdessen eine Hand, aber der Browser fragt trotzdem danach. Die Adresse gehört zu W3 Spaces, einem Webhosting-Dienst von W3Schools. Wie bei jeder Anfrage sieht dieser Server deine IP-Adresse und welchen Browser du verwendest und meistens auch, auf welcher Website du bist, aber nicht die genaue Seite. Der markierte Text wird nicht gesendet. Ich bekomme nichts von diesen Daten.</li>
+    <li><strong>Der Mauszeiger, nur bis Version 2.0.1.</strong> Wenn du auf einer Website Alt drückst, fragen diese Versionen bei one-click-marker-chrome.w3spaces.com, einem Webhosting-Dienst von W3Schools, nach einem Bild für den Mauszeiger. Dieser Server sieht deine IP-Adresse und meistens auch, auf welcher Website du bist, aber nicht den markierten Text. Das passiert auch, während die Erweiterung ausgeschaltet ist. Seit Version 2.1.0 ist das Bild in der Erweiterung enthalten. Chrome aktualisiert Erweiterungen von selbst.</li>
     <li><strong>Links.</strong> Auf der Einstellungsseite der Erweiterung gibt es einen Link zu einem zufälligen Wikipedia-Artikel, um das Markieren auszuprobieren. Erst wenn du darauf klickst, öffnet dein Browser toolforge.org, das zur Wikimedia Foundation gehört, und danach Wikipedia. Wie jede Website sehen sie deine IP-Adresse.</li>
   </ul>
 
