@@ -18,7 +18,7 @@ These are the home page and privacy policy on the app's Google sign-in screen, f
 
 The extension's Chrome Web Store listing links to these pages and to the contact page, so don't move them.
 
-Version 2.0.1 asks one-click-marker-chrome.w3spaces.com for its mouse pointer picture, and the policy says so in the summary and under "When data leaves your computer". The next version comes with the picture instead. Once it's in the store, change both places in both languages.
+Up to version 2.0.1, the extension asked one-click-marker-chrome.w3spaces.com for its mouse pointer picture. The policy still mentions that for people who haven't been updated yet. It can go from both languages once hardly anyone uses 2.0.1 any more.
 
 ## Contact
 
