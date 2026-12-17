@@ -11,7 +11,9 @@ The start page (`index.html`) lists them all. To add one, copy the `<li>` block,
 
 These are the home page and privacy policy on the app's Google sign-in screen, for the import from Google Tasks. Google checks them, so don't move them, and keep the name on the app page the same as on that screen: "Full Circle: To-Do & Streaks". The folder keeps the app's first name, `todo-app`, as on the older site.
 
-## 1Click Text Highlighter & Marker
+## Text Highlighter Pen
+
+Up to version 2.1.0 it was called "1Click Text Highlighter & Marker".
 
 - Extension page: https://felixgrebenstein.de/highlighter-extension/
 - Privacy policy in English (`highlighter-extension/privacy/`) and German (`highlighter-extension/datenschutz/`). Change both together, along with the date at the top.
