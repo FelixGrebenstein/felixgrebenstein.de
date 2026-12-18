@@ -1,0 +1,85 @@
+# Copies this site to the repo FelixGrebenstein.github.io, so that https://felixgrebenstein.github.io/ shows the same
+# pages as https://felixgrebenstein.de/. Change the site only here: anything changed over there is overwritten by the
+# next copy.
+#
+# CNAME is never copied. With a custom domain, GitHub would redirect the whole of felixgrebenstein.github.io, Android
+# doesn't accept .well-known/assetlinks.json behind a redirect, and links in calendar entries would stop opening the app.
+#
+# A pull request gets a dry run: it lists what would change over there, without pushing.
+name: Mirror
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out this site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: source
+          persist-credentials: false
+
+      - name: Check out FelixGrebenstein.github.io
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: FelixGrebenstein/FelixGrebenstein.github.io
+          path: target
+          # The private half of a deploy key with write access on that repo
+          ssh-key: ${{ secrets.MIRROR_DEPLOY_KEY }}
+
+      - name: Copy everything but CNAME
+        run: rsync --archive --delete --exclude=/.git/ --exclude=/.github/ --exclude=/CNAME source/ target/
+
+      - name: Check the domain and the calendar links
+        working-directory: target
+        run: |
+          if [ -e CNAME ]; then
+            echo "::error::CNAME must never reach FelixGrebenstein.github.io: GitHub would redirect the whole site, and calendar links would stop opening the app."
+            exit 1
+          fi
+          for file in .well-known/assetlinks.json todo-app/task/index.html; do
+            if [ ! -s "$file" ]; then
+              echo "::error::$file is missing, but calendar entries made by Full Circle need it on felixgrebenstein.github.io."
+              exit 1
+            fi
+          done
+          python3 -m json.tool .well-known/assetlinks.json > /dev/null
+
+      - name: List what changes over there
+        working-directory: target
+        run: |
+          git add --all
+          changes=$(git status --short)
+          if [ -z "$changes" ]; then
+            changes="Nothing: both sites are the same."
+          fi
+          echo "$changes"
+          printf '### Changes on felixgrebenstein.github.io\n```\n%s\n```\n' "$changes" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push the copy
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        working-directory: target
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          if git diff --cached --quiet; then
+            echo "Nothing to push."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Copy felixgrebenstein.de at ${SOURCE_SHA::7}" -m "$(git -C ../source log -1 --format=%s)"
+          git push
